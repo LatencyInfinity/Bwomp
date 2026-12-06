@@ -17,7 +17,7 @@ local Config = {
     MainTextPrefix = "Loaded On ",
     HighlightText = "SUPER GOD",
     MainTextSuffix = " Panel",
-    SubtitleText = "Made By TeaVR",
+    SubtitleText = "Made By TeaVR / Import Webpacks Larplexory Inputrig",
 
     -- POSITION AND SIZE
     Position = UDim2.new(0.5, 0, 0.12, 0),
