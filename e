@@ -1,5 +1,7 @@
+
 --==================================================
 -- SUPER GOD PANEL - LOADING POPUP
+-- TOP-LEFT IMAGE + ADJUSTED TITLE
 --==================================================
 
 --==================================================
@@ -12,6 +14,11 @@ local Config = {
     GuiName = "SuperGodLoadingPopup",
     DisplayOrder = 999999,
     ZIndex = 10,
+
+    -- IMAGE
+    ImageId = "rbxassetid://84890215785859",
+    ImageSize = 42,
+    ImagePadding = 10,
 
     -- TEXT
     MainTextPrefix = "Loaded On ",
@@ -170,14 +177,31 @@ Shadow.ZIndex = Config.ZIndex - 1
 Shadow.Parent = Frame
 
 --==================================================
+-- TOP-LEFT IMAGE
+--==================================================
+
+local CornerImage = Instance.new("ImageLabel")
+CornerImage.Name = "TopLeftImage"
+CornerImage.BackgroundTransparency = 1
+CornerImage.Image = Config.ImageId
+CornerImage.Size = UDim2.new(0, Config.ImageSize, 0, Config.ImageSize)
+CornerImage.Position = UDim2.new(0, Config.ImagePadding, 0, Config.ImagePadding)
+CornerImage.ScaleType = Enum.ScaleType.Fit
+CornerImage.ZIndex = Config.ZIndex + 5
+CornerImage.Parent = Frame
+
+--==================================================
 -- TITLE CONTAINER
 --==================================================
 
 local TitleContainer = Instance.new("Frame")
 TitleContainer.Name = "TitleContainer"
 TitleContainer.BackgroundTransparency = 1
-TitleContainer.Size = UDim2.new(1, -20, 0, 30)
-TitleContainer.Position = UDim2.new(0, 10, 0, 13)
+
+-- Shift title right to make room for the image
+TitleContainer.Size = UDim2.new(1, -65, 0, 30)
+TitleContainer.Position = UDim2.new(0, 58, 0, 13)
+
 TitleContainer.ZIndex = Config.ZIndex + 1
 TitleContainer.Parent = Frame
 
@@ -369,7 +393,6 @@ StartGoldShine()
 -- PLAY POPUP
 --==================================================
 
--- Play sound as popup starts appearing
 if PopupSound then
     PopupSound:Play()
 end
